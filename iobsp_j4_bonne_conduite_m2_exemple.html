@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — six factures, une seule licite</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP NIVEAU 2 · BLOC 2 · JOURNÉE 4 — MODULE 2</div><h1>Exemple commenté — six factures, une seule licite</h1><p class="sous">Où placer le curseur de la rémunération, et comment le dire au client</p></div></header>
+<main class="wrap">
+<p>Le module énonce une règle courte. Cet exemple la met à l&#x27;épreuve: six moments d&#x27;un même dossier, six tentatives de facturation. <b>Une seule</b> <b>est licite.</b></p>
+<div class="enc"><span class="t">LA SITUATION</span><p><b>Cabinet Latour Courtage</b>, courtier en opérations de banque. Mandat signé avec <b>M me Sorel</b> le 3 mars pour un crédit à la consommation de 21 000 € destiné à des travaux. Le mandat prévoit des honoraires de <b>900 €</b>.</p><p>Le cabinet perçoit par ailleurs, de l&#x27;établissement retenu, une <b>commission de 1,1% du montant financé</b>. Un établissement partenaire détient <b>16%</b> du capital du cabinet. Les trois conseillers du cabinet sont rémunérés par un fixe et une part variable.</p><p><i>Cabinet et cliente fictifs, à usage pédagogique. Les règles citées ne le sont pas.</i></p></div>
+<div class="enc"><p><b>Article L. 519-6 du code monétaire et financier</b> <i>— Il est interdit à toute personne physique ou morale qui apporte son concours, à quelque titre que</i> <i>ce soit et de quelque manière que ce soit, directement ou indirectement, à l&#x27;obtention ou à l&#x27;octroi d&#x27;un prêt d&#x27;argent, de percevoir une somme</i> <i>représentative de provision, de commissions, de frais de recherche, de démarches, de constitution de dossier ou d&#x27;entremise quelconque,</i> <b>avant le</b> <b>versement effectif des fonds prêtés</b> <i>.</i></p></div>
+<table><tbody><tr><td></td><td><b>Les six moments — et la réponse pour chacun</b></td></tr></tbody></table>
+<div class="enc"><div class="enc"><p><b>3 mars — signature du mandat</b></p></div><h3>1. « Des frais de dossier de 150 € à l&#x27;ouverture»</h3><div class="enc al"><p><b>INTERDIT</b><br>L&#x27;énumération de l&#x27;article L. 519-6 vise expressément les <b>frais de constitution de dossier</b>. Et sa formule finale — « ou d&#x27;entremise <b>quelconque</b>» — ferme toute échappatoire par la dénomination.</p></div></div>
+<div class="enc"><div class="enc"><p><b>18 mars — accord de principe de la banque</b></p></div><h3>2. « Un acompte de 300 €, maintenant que c&#x27;est acquis»</h3><div class="enc al"><p><b>INTERDIT</b><br>L&#x27;accord de principe n&#x27;est pas le versement des fonds. Le curseur du texte est <b>le versement effectif</b>, pas la probabilité du succès.</p></div></div>
+<div class="enc"><div class="enc"><p><b>2 avril — édition et acceptation de l&#x27;offre</b></p></div><h3>3. « La cliente a accepté l&#x27;offre, la facture part»</h3><div class="enc al"><p><b>INTERDIT</b><br>Ni l&#x27;édition de l&#x27;offre, ni son acceptation par l&#x27;emprunteur n&#x27;ouvrent le droit de percevoir. Entre l&#x27;acceptation et le déblocage, il peut encore se passer beaucoup de choses.</p></div></div>
+<div class="enc"><div class="enc"><p><b>2 avril — variante</b></p></div><h3>4. « Un billet à ordre de 900 €, payable au déblocage»</h3><div class="enc al"><p><b>INTERDIT</b><br>Le second alinéa de l&#x27;article L. 519-6 vise précisément ce contournement: il est interdit, <b>avant la remise des fonds ET de la copie de</b> <b>l&#x27;acte</b>, de présenter à l&#x27;acceptation de l&#x27;emprunteur des lettres de change ou de lui faire souscrire des billets à ordre en recouvrement des frais d&#x27;entremise ou des commissions.<br>Noter la <b>double condition</b> de cet alinéa: les fonds <b>et</b> la copie de l&#x27;acte.</p></div></div>
+<div class="enc"><div class="enc"><p><b>15 avril — la cliente renonce</b></p></div><h3>5. « Elle a trouvé sa banque seule: les 900 € restent dus, le mandat le prévoit»</h3><div class="enc al"><p><b>INTERDIT</b><br>Les fonds n&#x27;ayant jamais été versés, <b>rien n&#x27;est dû</b>. Et la clause du mandat ne rétablit pas le droit de percevoir: on n&#x27;écarte pas par contrat une interdiction posée par la loi.</p></div><div class="enc al"><span class="t">LA PHRASE À NE JAMAIS PRONONCER</span><p>« Vous avez signé, vous me devez mes honoraires.» Si l&#x27;opération n&#x27;aboutit pas — refus de la banque, renonciation de la cliente, financement trouvé ailleurs — <b>aucune somme n&#x27;est due</b>, quelle que soit la rédaction du mandat.</p></div></div>
+<div class="enc"><div class="enc"><p><b>6 mai — versement effectif des fonds</b></p></div><h3>6. « Les fonds sont débloqués: facture de 900 €»</h3><div class="enc ok"><p><b>LICITE — ET SEULEMENT MAINTENANT</b><br>Le versement effectif des fonds prêtés est intervenu: la rémunération peut être perçue.</p></div></div>
+<table><tbody><tr><td></td><td><b>Ce que le cabinet devait dire — et quand</b></td></tr></tbody></table>
+<table><thead><tr><th><b>Obligation</b></th><th><b>Texte</b></th><th><b>Contenu et moment</b></th></tr></thead><tbody><tr><td><b>Rappeler la règle elle-même</b></td><td>R. 519-26, I</td><td>Le contrat portant sur une opération de crédit, l&#x27;intermédiaire <b>rappelle à sa</b> <b>cliente les termes de l&#x27;article L. 519-6</b>. Autrement dit: il lui annonce lui-même qu&#x27;il ne peut rien encaisser avant le déblocage</td></tr><tr><td><b>Dire ce qu&#x27;il perçoit de la banque</b></td><td>R. 519-26, I</td><td>L&#x27;opération étant relative à un contrat de crédit au sens de l&#x27;article L. 313-1 du code de la consommation, il précise s&#x27;il perçoit une rémunération de l&#x27;établissement, et <b>son montant ou ses modalités de calcul</b> — ici 1,1% du montant financé</td></tr><tr><td><b>Déclarer le lien capitalistique</b></td><td>R. 519-20</td><td>Un établissement détenant <b>16%</b> du capital du cabinet, le seuil de 10% est franchi: la participation se déclare. Le code ne l&#x27;interdit pas, il l&#x27;expose</td></tr><tr><td><b>Déclarer l&#x27;absence d&#x27;exclusivité</b></td><td>R. 519-20</td><td>Et communiquer le nom des établissements partenaires à la demande de la cliente</td></tr></tbody></table>
+<div class="enc"><span class="t">LE FIL DE CES QUATRE OBLIGATIONS</span><p>Elles répondent toutes à la même inquiétude, que la cliente ne formulera pas: <b>qui vous paie, combien, et cela influence-t-il ce que vous</b> <b>me proposez ?</b></p></div>
+<table><tbody><tr><td></td><td><b>La seule dérogation — et ce qu&#x27;elle n&#x27;autorise pas</b></td></tr></tbody></table>
+<div class="enc"><p><b>Article L. 519-6-1</b> <i>— Par dérogation à l&#x27;article L. 519-6 et dans le cadre de la fourniture d&#x27;un</i> <b>service de conseil indépendant</b> <i>au sens de l&#x27;article L.</i> <i>519-1-1, les intermédiaires en opérations de banque et en services de paiement peuvent percevoir une rémunération de leur client.</i></p></div>
+<table><thead><tr><th><b>Question</b></th><th><b>Réponse</b></th></tr></thead><tbody><tr><td><b>Le cabinet peut-il facturer ses 900 € d&#x27;honoraires</b> <b>d&#x27;avance en les qualifiant de « conseil» ?</b></td><td><b>Non.</b> La dérogation ne vise que le <b>service de conseil indépendant</b> au sens de l&#x27;article L. 519-1-1, lequel constitue une <b>activité distincte</b> de l&#x27;octroi de crédit et de l&#x27;intermédiation. Rebaptiser un honoraire d&#x27;intermédiation ne le transforme pas en conseil</td></tr><tr><td><b>Que faut-il pour être dans la dérogation ?</b></td><td>Un service de conseil au sens de L. 519-1-1, <b>indépendant</b>, et une rémunération versée <b>par le client</b></td></tr><tr><td><b>Que faut-il annoncer, et quand ?</b></td><td>Avant la conclusion du contrat de fourniture de ce service: <b>par écrit ou sur un autre support</b> <b>durable</b>, le montant des frais que le client devra acquitter ou, s&#x27;il ne peut être déterminé avec certitude, <b>les modalités de son calcul</b> (R. 519-26, II)</td></tr><tr><td><b>Pourquoi cette dérogation existe-t-elle ?</b></td><td>Parce que le conseil indépendant est une prestation en elle-même: elle se paie <b>même si aucun</b> <b>crédit n&#x27;est octroyé</b>, précisément parce qu&#x27;elle n&#x27;est pas rémunérée par le résultat</td></tr></tbody></table>
+<table><tbody><tr><td></td><td><b>Les trois conflits d&#x27;intérêts du dossier</b></td></tr></tbody></table>
+<table><thead><tr><th><b>Conflit</b></th><th><b>Dans ce dossier</b></th><th><b>Texte</b></th><th><b>Ce que le code impose</b></th></tr></thead><tbody><tr><td><b>Le capital</b></td><td>Un partenaire détient 16% du cabinet</td><td>R. 519-20</td><td>Déclarer la participation &gt; 10% détenue par un Pas d&#x27;interdiction</td></tr><tr><td><b>L&#x27;exclusivité</b></td><td>Le cabinet n&#x27;est pas exclusif</td><td>R. 519-20</td><td><b>Déclarer</b> l&#x27;existence ou l&#x27;absence d&#x27;exclusivité, avec le nom des établissements. Pas d&#x27;interdiction</td></tr><tr><td><b>Les objectifs de vente</b></td><td>Trois conseillers rémunérés au fixe et au variable</td><td>R. 519-25</td><td>Lorsque l&#x27;IOBSP fournit un <b>service de conseil</b> au sens de L. 519-1-1, la rémunération de son <b>personnel</b> au titre de ce service <b>ne dépend pas EXCLUSIVEMENT des objectifs</b> <b>de vente</b></td></tr></tbody></table>
+<p>établissement.</p>
+<div class="enc al"><p><b>COMMENT LIRE L&#x27;ARTICLE R. 519-25 — ET COMMENT NE PAS LE LIRE</b></p><p>Le texte <b>n&#x27;interdit pas</b> la rémunération variable: il interdit qu&#x27;elle dépende <b>exclusivement</b> des objectifs de vente. La part variable des trois conseillers reste licite si elle intègre d&#x27;autres critères que le seul volume vendu.<br>Deux précisions à retenir. Le texte vise la rémunération <b>du personnel</b>, non celle du courtier lui-même. Et il s&#x27;applique <b>lorsqu&#x27;un service de</b> <b>conseil au sens de L. 519-1-1 est fourni</b>.<br>La logique: un conseiller dont la rémunération dépendrait <b>uniquement</b> du volume vendu n&#x27;a plus les moyens économiques de conseiller de <b>ne pas</b> acheter.</p></div>
+<div class="enc"><p><b>CE QUE L&#x27;EXEMPLE DÉMONTRE</b></p><p><b>Le code français ne supprime pas les conflits d&#x27;intérêts</b> — ce serait illusoire. Il en organise la <b>visibilité</b>: le capital se déclare, l&#x27;exclusivité se déclare, la rémunération perçue de la banque se chiffre. Et sur un seul terrain, celui de la rémunération variable du personnel en situation de conseil, il en <b>limite l&#x27;intensité</b>.<br>Quant au moment de percevoir, la règle tient en une phrase: <b>rien avant le versement effectif des fonds</b>, sauf le conseil indépendant, dont le prix s&#x27;annonce par écrit avant.</p></div>
+<p><i>Sources vérifiées au 01/12/2026 (Légifrance): code monétaire et financier, art. L. 353-1, L. 519-1, L. 519-1-1, L. 519-6 (modifié par l&#x27;ordonnance n° 2025-880, en vigueur au</i> <i>20 novembre 2026), L. 519-6-1 (créé par l&#x27;ordonnance n° 2016-351 du 25 mars 2016, art. 8), R. 519-2, R. 519-5, R. 519-20, R. 519-25 et R. 519-26 · code de la</i> <i>consommation, art. L. 313-1 · arrêté du 18 juillet 2022, annexe A. La sanction pénale attachée à l&#x27;article L. 519-6 est celle de l&#x27;article L. 353-1, auquel il renvoie: six mois</i> <i>d&#x27;emprisonnement et 7 500 € d&#x27;amende.</i></p>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
